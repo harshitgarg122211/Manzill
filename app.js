@@ -1,19 +1,6 @@
 /* ===== Manzil – All Logic (LocalStorage only) ===== */
 
-// ---------- CONFIG: edit these ----------
-const CFG = {
-  ADMIN_USER: 'admin',
-  ADMIN_PASS: 'admin123',          // change before deploying
-  ADMIN_NUMBER: '919999999999'     // WhatsApp number: country code + number, no "+"
-};
-// Cards on the home screen – edit names, icons and tags freely.
-// icon: an emoji (🔑) OR an image file uploaded to the repo (e.g. 'service1.png')
-CFG.ITEMS = [
-  { name: 'PW', icon: 'images.png', tag: 'POPULAR' },
-  { name: 'SELETION WAY', icon: 'images2.png', tag: 'POPULAR' },
-  { name: 'Service Three', icon: '🗝️' },
-  { name: 'Service Four', icon: '💬' }
-];
+// Settings (admin password, WhatsApp number, cards) are in config.js
 const USERS_KEY = 'unlock_users';
 const LINK_KEY = 'admin_redirect_link';
 const SESSION_KEY = 'unlock_session';
@@ -40,6 +27,7 @@ function createUser(username, password) {
 // =====================================================
 function initHome() {
   renderGrid();
+  setupMenu();
   const q = new URLSearchParams(location.search);
 
   // Shareable approval-request page: index.html?request=approve (or ?approve=true)
@@ -91,7 +79,18 @@ function initHome() {
 }
 
 // Top-bar user chip
-function setChip(name) { $('chipName').textContent = '@' + name; $('chipAv').textContent = name[0].toUpperCase(); }
+function setChip(name) {
+  $('menuLogout').classList.remove('hidden'); $('chipName').textContent = '@' + name; $('chipAv').textContent = name[0].toUpperCase(); }
+
+// Dropdown menu (☰)
+function setupMenu() {
+  const menu = $('menu');
+  $('menuBtn').addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('hidden'); });
+  document.addEventListener('click', () => menu.classList.add('hidden'));
+  $('menuWa').href = `https://wa.me/${CFG.ADMIN_NUMBER}`;
+  if (sessionStorage.getItem(SESSION_KEY)) $('menuLogout').classList.remove('hidden');
+  $('menuLogout').addEventListener('click', () => { sessionStorage.removeItem(SESSION_KEY); location.href = 'index.html'; });
+}
 
 // Cards grid on the home screen
 function renderGrid() {
