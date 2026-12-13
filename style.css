@@ -1,50 +1,65 @@
-/* ===== Manzil – Dark gaming UI ===== */
-:root{--bg:#0f0f0f;--card:#1e1e1e;--green:#00c853;--green2:#00e676;--text:#f1f1f1;--muted:#9aa0a6;--red:#ff5252;--amber:#ffb300;--line:#2c2c2c}
+/* ===== Manzil – Black & Gold premium UI ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+:root{--bg:#0a0806;--card:#15110b;--gold:#d4a937;--gold2:#f5e2a0;--goldD:#8a6d2b;--text:#f6ecd2;--muted:#a8997a;--line:#3a2f1a;--green:#2ee59d;--red:#ff5c5c;--amber:#ffb300;
+--gbtn:linear-gradient(90deg,#c9992f,#fff0b8 50%,#d4a937)}
 *{box-sizing:border-box;margin:0}
-body{font-family:'Poppins',sans-serif;background:radial-gradient(circle at 50% -10%,#10301d 0,var(--bg) 45%);color:var(--text);min-height:100vh}
-.wrap{max-width:440px;margin:0 auto;padding:32px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.wrap.wide{max-width:960px}
-.logo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--green);box-shadow:0 0 30px rgba(0,200,83,.6);animation:glow 3s ease-in-out infinite}
-.logo.sm{width:80px;height:80px}
-@keyframes glow{50%{box-shadow:0 0 55px rgba(0,230,118,.9)}}
-.brand{font-size:1.9rem;font-weight:800;letter-spacing:3px;color:var(--green2);text-shadow:0 0 18px rgba(0,200,83,.5)}
-.card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;box-shadow:0 12px 40px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:12px;animation:rise .4s ease}
+body{font-family:'Poppins',sans-serif;color:var(--text);min-height:100vh;
+background:radial-gradient(circle at 50% -5%,rgba(212,169,55,.22),transparent 55%),radial-gradient(rgba(245,226,160,.25) 1px,transparent 1px) 0 0/90px 90px,var(--bg)}
+.wrap{max-width:440px;margin:0 auto;padding:30px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.wrap.wide{max-width:980px}
+/* Logo with gold rings */
+.logo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);
+box-shadow:0 0 0 8px rgba(212,169,55,.12),0 0 0 9px var(--goldD),0 0 40px rgba(212,169,55,.55);animation:glow 3.5s ease-in-out infinite}
+.logo.sm{width:84px;height:84px}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(212,169,55,.2),0 0 0 9px var(--gold),0 0 65px rgba(245,226,160,.8)}}
+.brand{font-family:'Cinzel',serif;font-size:2.1rem;font-weight:800;letter-spacing:6px;margin-top:6px;
+background:linear-gradient(180deg,#fff3c4,#d4a937);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(212,169,55,.45))}
+/* Cards */
+.card{width:100%;background:linear-gradient(160deg,#1c160d,#100c07);border:1.5px solid var(--goldD);border-radius:22px;padding:26px 22px;
+box-shadow:0 14px 44px rgba(0,0,0,.7),inset 0 0 0 1px rgba(245,226,160,.06),0 0 24px rgba(212,169,55,.08);display:flex;flex-direction:column;gap:12px;animation:rise .45s ease}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .card.center{align-items:center;text-align:center}
-h2{font-size:1.35rem}h3{font-size:1.05rem;margin-top:6px}
+h2{font-family:'Cinzel',serif;font-size:1.35rem;letter-spacing:1.5px;color:var(--gold2)}
+h3{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:1px;color:var(--gold);margin-top:6px}
 .muted{color:var(--muted);font-size:.9rem}
-.mono{font-family:monospace;word-break:break-all;color:var(--green2)}
+.mono{font-family:monospace;word-break:break-all;color:var(--gold2)}
 label{font-size:.85rem;color:var(--muted);font-weight:500}
-input{width:100%;padding:12px 14px;background:#141414;color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit;outline:none;transition:.2s}
-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.2)}
+input{width:100%;padding:13px 15px;background:#0d0a06;color:var(--text);border:1px solid var(--line);border-radius:14px;font:inherit;outline:none;transition:.2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,169,55,.22)}
 form{display:flex;flex-direction:column;gap:10px;width:100%}
-.btn{display:inline-block;text-align:center;text-decoration:none;cursor:pointer;border:0;border-radius:12px;padding:13px 22px;font:600 1rem 'Poppins',sans-serif;color:#04210f;background:var(--green);box-shadow:0 6px 20px rgba(0,200,83,.35);transition:.2s}
-.btn:hover{transform:translateY(-2px);background:var(--green2);box-shadow:0 10px 26px rgba(0,200,83,.5)}
+/* Buttons */
+.btn{display:inline-block;text-align:center;text-decoration:none;cursor:pointer;border:1px solid #fff0b8;border-radius:14px;padding:14px 22px;
+font:700 .95rem 'Poppins',sans-serif;letter-spacing:.8px;color:#1a1204;background:var(--gbtn);box-shadow:0 6px 22px rgba(212,169,55,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(245,226,160,.5);filter:brightness(1.06)}
 .btn:active{transform:translateY(0)}
-.btn.ghost{background:transparent;color:var(--green2);border:1px solid var(--green);box-shadow:none}
-.btn.danger{background:var(--red);color:#fff;box-shadow:none}
-.btn.wa{background:#25d366}
-.btn.small{padding:8px 14px;font-size:.85rem}
-.btn:disabled,.btn.locked{background:#333;color:#888;box-shadow:none;cursor:not-allowed;transform:none}
-.btn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+.btn.ghost{background:rgba(0,0,0,.35);color:var(--gold2);border:1.5px solid var(--goldD);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);background:rgba(212,169,55,.1)}
+.btn.danger{background:#2a1010;color:#ff8a8a;border:1px solid #7a2a2a;box-shadow:none}
+.btn.wa{background:linear-gradient(90deg,#13b57a,#4be28a);border-color:#8cf5bd;color:#04210f;box-shadow:0 6px 22px rgba(46,229,157,.3)}
+.btn.small{padding:9px 15px;font-size:.82rem}
+.btn:disabled,.btn.locked{background:#1d1810;color:#6f6448;border:1px solid var(--line);box-shadow:none;cursor:not-allowed;transform:none;filter:none}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .row{display:flex;gap:10px;width:100%;flex-wrap:wrap}.row>*{flex:1}
 .row.top{justify-content:space-between}.row.top>*{flex:0 0 auto}
-.msg{min-height:1.2em;font-size:.88rem;font-weight:500}.msg.err{color:var(--red)}.msg.ok{color:var(--green2)}
-.warn{color:var(--amber);font-weight:600}
+.msg{min-height:1.2em;font-size:.88rem;font-weight:500}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.warn{color:var(--amber);font-weight:600;background:rgba(255,179,0,.08);border:1px solid rgba(255,179,0,.3);border-radius:12px;padding:10px 14px;width:100%}
 .hidden{display:none!important}
-.foot{font-size:.75rem}.foot a{color:#555;text-decoration:none}
+.foot{font-size:.75rem}.foot a{color:#5a4d30;text-decoration:none}
 .stack{display:flex;flex-direction:column;gap:10px;width:100%}
 /* Admin */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
-.stat b{display:block;font-size:1.8rem;color:var(--green2)}.stat span{font-size:.8rem;color:var(--muted)}
+.stat{background:linear-gradient(160deg,#1c160d,#100c07);border:1.5px solid var(--goldD);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-family:'Cinzel',serif;font-size:1.9rem;color:var(--gold2)}.stat span{font-size:.78rem;color:var(--muted)}
 .table-wrap{overflow-x:auto;width:100%}
-table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
-th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
-tr:hover td{background:#242424}
-.badge{padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:600}
-.b-pending{background:rgba(255,179,0,.15);color:var(--amber)}.b-approved{background:rgba(0,200,83,.15);color:var(--green2)}.b-blocked{background:rgba(255,82,82,.15);color:var(--red)}
-.acts{display:flex;gap:6px}.acts button{border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font:600 .78rem 'Poppins';transition:.2s}.acts button:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.a-ok{background:var(--green);color:#04210f}.a-blk{background:var(--amber);color:#2b1e00}.a-del{background:var(--red);color:#fff}
-@media(max-width:480px){.brand{font-size:1.5rem}.stat b{font-size:1.4rem}}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:640px}
+th,td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--gold);font-weight:600}
+tr:hover td{background:rgba(212,169,55,.06)}
+.badge{padding:3px 11px;border-radius:20px;font-size:.74rem;font-weight:600;border:1px solid}
+.b-pending{background:rgba(255,179,0,.12);color:var(--amber);border-color:rgba(255,179,0,.4)}
+.b-approved{background:rgba(46,229,157,.12);color:var(--green);border-color:rgba(46,229,157,.4)}
+.b-blocked{background:rgba(255,92,92,.12);color:var(--red);border-color:rgba(255,92,92,.4)}
+.acts{display:flex;gap:6px}.acts button{border:0;border-radius:9px;padding:7px 11px;cursor:pointer;font:600 .76rem 'Poppins';transition:.2s}
+.acts button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.a-ok{background:var(--gbtn);color:#1a1204}.a-blk{background:#3a2c0c;color:var(--gold2);border:1px solid var(--goldD)!important}.a-del{background:#3a1212;color:#ff8a8a;border:1px solid #7a2a2a!important}
+@media(max-width:480px){.brand{font-size:1.6rem;letter-spacing:4px}.stat b{font-size:1.4rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
