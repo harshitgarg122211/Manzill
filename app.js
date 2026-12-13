@@ -2,9 +2,9 @@
 
 // ---------- CONFIG: edit these ----------
 const CFG = {
-  ADMIN_USER: 'admin',
-  ADMIN_PASS: 'admin123',          // change before deploying
-  ADMIN_NUMBER: '919999999999'     // WhatsApp number: country code + number, no "+"
+  ADMIN_USER: 'harshitgarg',
+  ADMIN_PASS: 'harshitmbc',          // change before deploying
+  ADMIN_NUMBER  't.meHellskings'     // WhatsApp number: country code + number, no "+"
 };
 const USERS_KEY = 'unlock_users';
 const LINK_KEY = 'admin_redirect_link';
