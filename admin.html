@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Manzil</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+  <main class="wrap wide">
+    <img class="logo sm" src="logo.png" alt="logo">
+    <h1 class="brand">ADMIN PANEL</h1>
+    <div class="row top"><a class="btn ghost small" href="index.html">← Home</a><button id="logout" class="btn danger small">Logout</button></div>
+
+    <section class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>Total Users</span></div>
+      <div class="stat"><b id="sPending">0</b><span>Pending</span></div>
+      <div class="stat"><b id="sApproved">0</b><span>Approved</span></div>
+    </section>
+
+    <!-- 1. Redirect link manager -->
+    <section class="card">
+      <h2>🔗 Redirect Link Manager</h2>
+      <label for="linkInput">Link (must start with https://)</label>
+      <div class="row">
+        <input id="linkInput" placeholder="https://example.com">
+        <button id="saveLink" class="btn">Save</button>
+      </div>
+      <p class="muted">Current link: <span id="curLink" class="mono">not set</span></p>
+      <div id="linkMsg" class="msg"></div>
+    </section>
+
+    <!-- 2. Users -->
+    <section class="card">
+      <h2>👥 User Management</h2>
+      <input id="search" placeholder="🔍 Search users...">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Username</th><th>Password</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Approval request link -->
+    <section class="card">
+      <h2>📨 Approval Request Link</h2>
+      <p class="muted">Share this link so users can request approval.</p>
+      <div class="row">
+        <input id="reqLink" readonly>
+        <button id="copyLink" class="btn">Copy</button>
+      </div>
+      <div id="copyMsg" class="msg"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

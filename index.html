@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manzil</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <main class="wrap">
+    <img class="logo" src="logo.png" alt="Manzil logo">
+    <h1 class="brand">MANZIL</h1>
+
+    <!-- Landing card -->
+    <section id="homeCard" class="card center">
+      <h2>🔒 Manzil</h2>
+      <p class="muted">Login to Unlock Password</p>
+      <button id="openLogin" class="btn">🔑 Unlock PW</button>
+    </section>
+
+    <!-- Login / Register -->
+    <section id="authCard" class="card hidden">
+      <h2>🔑 Login</h2>
+      <form id="authForm" autocomplete="off">
+        <label for="username">Username</label>
+        <input id="username" required minlength="3" maxlength="30" placeholder="Enter username">
+        <label for="password">Password 🔑</label>
+        <input id="password" type="password" required minlength="4" placeholder="Enter password">
+        <div class="row">
+          <button type="submit" class="btn">Login</button>
+          <button type="button" id="registerBtn" class="btn ghost">Register</button>
+        </div>
+        <div id="authMsg" class="msg"></div>
+      </form>
+    </section>
+
+    <!-- Request Approval page (index.html?request=approve) -->
+    <section id="requestCard" class="card hidden">
+      <h2>📨 Request Approval</h2>
+      <p class="muted">Create your ID and contact the admin for approval.</p>
+      <form id="requestForm" autocomplete="off">
+        <label for="reqUser">Username</label>
+        <input id="reqUser" required minlength="3" maxlength="30" placeholder="Choose a username">
+        <label for="reqPass">Password 🔑</label>
+        <input id="reqPass" type="password" required minlength="4" placeholder="Choose a password">
+        <button type="submit" class="btn">Request Approval</button>
+        <div id="reqMsg" class="msg"></div>
+      </form>
+      <div id="reqResult"></div>
+    </section>
+
+    <!-- Pending / Approved / Blocked status -->
+    <section id="statusCard" class="card center hidden"></section>
+
+    <footer class="foot"><a href="admin.html">Admin</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
