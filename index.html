@@ -10,15 +10,30 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
+  <!-- Top bar: menu (admin) + user chip -->
+  <header class="topbar">
+    <a class="iconbtn" href="admin.html" title="Admin panel">☰</a>
+    <div class="chip"><span class="av" id="chipAv">G</span><span id="chipName">Guest</span><i class="dot"></i></div>
+  </header>
+
   <main class="wrap">
     <img class="logo" src="logo.png" alt="Manzil logo">
     <h1 class="brand">MANZIL</h1>
+    <p class="by">BY YOUR NAME</p> <!-- change this text -->
 
-    <!-- Landing card -->
-    <section id="homeCard" class="card center">
-      <h2>🔒 Manzil</h2>
-      <p class="muted">Login to Unlock Password</p>
-      <button id="openLogin" class="btn">🔑 Unlock PW</button>
+    <!-- Main entry banner -->
+    <section id="homeCard" class="promo">
+      <button id="openLogin" class="promo-btn">
+        <span class="p-ico">🔑</span>
+        <span class="p-txt"><b>🔒 Unlock PW</b><small>Login to Unlock Password</small></span>
+        <span class="p-go">➜</span>
+      </button>
+    </section>
+
+    <!-- Cards grid (edit CFG.ITEMS in app.js) -->
+    <section id="dash" class="dash">
+      <div class="dash-head"><h3>PREMIUM SERVICES</h3><span class="count" id="count"></span></div>
+      <div class="grid" id="grid"></div>
     </section>
 
     <!-- Login / Register -->
@@ -54,8 +69,6 @@
 
     <!-- Pending / Approved / Blocked status -->
     <section id="statusCard" class="card center hidden"></section>
-
-    <footer class="foot"><a href="admin.html">Admin</a></footer>
   </main>
   <script src="app.js"></script>
 </body>

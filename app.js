@@ -2,10 +2,17 @@
 
 // ---------- CONFIG: edit these ----------
 const CFG = {
-  ADMIN_USER: 'harshitgarg',
-  ADMIN_PASS: 'harshitmbc',          // change before deploying
-  ADMIN_NUMBER  't.meHellskings'     // WhatsApp number: country code + number, no "+"
+  ADMIN_USER: 'admin',
+  ADMIN_PASS: 'admin123',          // change before deploying
+  ADMIN_NUMBER: '919999999999'     // WhatsApp number: country code + number, no "+"
 };
+// Cards on the home screen – edit names, icons and tags freely
+CFG.ITEMS = [
+  { name: 'Service One', icon: '🔑', tag: 'POPULAR' },
+  { name: 'Service Two', icon: '👑', tag: 'POPULAR' },
+  { name: 'Service Three', icon: '🗝️' },
+  { name: 'Service Four', icon: '💬' }
+];
 const USERS_KEY = 'unlock_users';
 const LINK_KEY = 'admin_redirect_link';
 const SESSION_KEY = 'unlock_session';
@@ -31,11 +38,12 @@ function createUser(username, password) {
 // HOME PAGE
 // =====================================================
 function initHome() {
+  renderGrid();
   const q = new URLSearchParams(location.search);
 
   // Shareable approval-request page: index.html?request=approve (or ?approve=true)
   if (q.get('request') === 'approve' || q.get('approve') === 'true') {
-    hide('homeCard'); show('requestCard');
+    hide('homeCard', 'dash'); show('requestCard');
     $('requestForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = $('reqUser').value.trim(), pass = $('reqPass').value;
@@ -52,7 +60,7 @@ function initHome() {
   const s = sessionStorage.getItem(SESSION_KEY);
   if (s && getUsers()[s]) return renderStatus(s);
 
-  $('openLogin').addEventListener('click', () => { hide('homeCard'); show('authCard'); $('username').focus(); });
+  $('openLogin').addEventListener('click', () => { hide('homeCard', 'dash'); show('authCard'); $('username').focus(); });
 
   // Login
   $('authForm').addEventListener('submit', e => {
@@ -81,10 +89,24 @@ function initHome() {
   });
 }
 
+// Top-bar user chip
+function setChip(name) { $('chipName').textContent = '@' + name; $('chipAv').textContent = name[0].toUpperCase(); }
+
+// Cards grid on the home screen
+function renderGrid() {
+  $('count').textContent = CFG.ITEMS.length + ' SERVICES';
+  $('grid').innerHTML = CFG.ITEMS.map(i => `<article class="pcard">
+    ${i.tag ? `<span class="ribbon">🔥 ${esc(i.tag)}</span>` : ''}
+    <div class="pc-top"><span class="vip">🔒 VIP</span><span class="live"><i></i>LIVE</span></div>
+    <div class="pc-ico">${esc(i.icon)}</div><h4>${esc(i.name)}</h4>
+    <button class="explore">EXPLORE PLANS ➜</button></article>`).join('');
+  $('grid').addEventListener('click', e => { if (e.target.closest('.explore')) $('openLogin').click(); });
+}
+
 // Show pending / approved / blocked card
 function renderStatus(name) {
   const u = getUsers()[name], card = $('statusCard');
-  hide('homeCard', 'authCard', 'requestCard'); show('statusCard');
+  hide('homeCard', 'dash', 'authCard', 'requestCard'); show('statusCard'); setChip(name);
   const logout = '<button id="userLogout" class="btn ghost small">Logout</button>';
 
   if (u.status === 'approved' && u.approved) {
