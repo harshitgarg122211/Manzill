@@ -94,3 +94,4 @@ background:linear-gradient(160deg,#1c160d,#100c07);border:2px solid var(--goldD)
 .pcard h4{font-size:.95rem;font-weight:700;letter-spacing:.5px}
 .explore{width:100%;padding:11px 6px;cursor:pointer;font:700 .72rem 'Poppins';letter-spacing:.6px;color:var(--gold2);background:rgba(212,169,55,.08);border:1.5px solid var(--goldD);border-radius:12px;transition:.2s}
 .explore:hover{background:rgba(212,169,55,.2);border-color:var(--gold)}
+.pc-ico{overflow:hidden}.pc-ico img{width:100%;height:100%;object-fit:cover}

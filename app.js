@@ -6,9 +6,10 @@ const CFG = {
   ADMIN_PASS: 'admin123',          // change before deploying
   ADMIN_NUMBER: '919999999999'     // WhatsApp number: country code + number, no "+"
 };
-// Cards on the home screen – edit names, icons and tags freely
+// Cards on the home screen – edit names, icons and tags freely.
+// icon: an emoji (🔑) OR an image file uploaded to the repo (e.g. 'service1.png')
 CFG.ITEMS = [
-  { name: 'Service One', icon: 'images.png', tag: 'POPULAR' },
+  { name: 'Service One', icon: '🔑', tag: 'POPULAR' },
   { name: 'Service Two', icon: '👑', tag: 'POPULAR' },
   { name: 'Service Three', icon: '🗝️' },
   { name: 'Service Four', icon: '💬' }
@@ -98,7 +99,7 @@ function renderGrid() {
   $('grid').innerHTML = CFG.ITEMS.map(i => `<article class="pcard">
     ${i.tag ? `<span class="ribbon">🔥 ${esc(i.tag)}</span>` : ''}
     <div class="pc-top"><span class="vip">🔒 VIP</span><span class="live"><i></i>LIVE</span></div>
-    <div class="pc-ico">${esc(i.icon)}</div><h4>${esc(i.name)}</h4>
+    <div class="pc-ico">${/\.(png|jpe?g|webp|svg|gif)$/i.test(i.icon) ? `<img src="${esc(i.icon)}" alt="${esc(i.name)}">` : esc(i.icon)}</div><h4>${esc(i.name)}</h4>
     <button class="explore">EXPLORE PLANS ➜</button></article>`).join('');
   $('grid').addEventListener('click', e => { if (e.target.closest('.explore')) $('openLogin').click(); });
 }
