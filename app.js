@@ -9,7 +9,7 @@ const CFG = {
 // Cards on the home screen – edit names, icons and tags freely.
 // icon: an emoji (🔑) OR an image file uploaded to the repo (e.g. 'service1.png')
 CFG.ITEMS = [
-  { name: 'Service One', icon: '🔑', tag: 'POPULAR' },
+  { name: 'Service One', icon: 'images.png', tag: 'POPULAR' },
   { name: 'Service Two', icon: '👑', tag: 'POPULAR' },
   { name: 'Service Three', icon: '🗝️' },
   { name: 'Service Four', icon: '💬' }
