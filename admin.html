@@ -21,15 +21,12 @@
       <div class="stat"><b id="sApproved">0</b><span>Approved</span></div>
     </section>
 
-    <!-- 1. Redirect link manager -->
+    <!-- 1. Service links (only approved users can read these) -->
     <section class="card">
-      <h2>🔗 Redirect Link Manager</h2>
-      <label for="linkInput">Link (must start with https://)</label>
-      <div class="row">
-        <input id="linkInput" placeholder="https://example.com">
-        <button id="saveLink" class="btn">Save</button>
-      </div>
-      <p class="muted">Current link: <span id="curLink" class="mono">not set</span></p>
+      <h2>🔗 Service Links</h2>
+      <p class="muted">Har card ka link (https:// se shuru). Sirf approved users ko milta hai.</p>
+      <div id="linkList" class="stack"></div>
+      <button id="saveLink" class="btn">Save Links</button>
       <div id="linkMsg" class="msg"></div>
     </section>
 

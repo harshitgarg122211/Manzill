@@ -110,3 +110,4 @@ background:linear-gradient(160deg,#1c160d,#100c07);border:2px solid var(--goldD)
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:50;max-width:90%;text-align:center;
 background:#1c160d;border:1.5px solid var(--gold);color:var(--gold2);padding:12px 18px;border-radius:14px;font-size:.88rem;transition:.3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+a.promo-btn{text-decoration:none;color:var(--text)}
