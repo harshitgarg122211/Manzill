@@ -286,4 +286,16 @@ function renderUsers() {
 }
 
 // ---------- Boot ----------
-document.addEventListener('DOMContentLoaded', () => { document.body.dataset.page === 'admin' ? initAdmin() : initHome(); });
+// 👁️ Show/hide button on every password box
+function addPwToggles() {
+  document.querySelectorAll('input[type="password"]').forEach(inp => {
+    const wrap = document.createElement('div'); wrap.className = 'pw-wrap';
+    inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pw-eye'; b.textContent = '👁️'; b.setAttribute('aria-label', 'Show or hide password');
+    b.addEventListener('click', () => { const hidden = inp.type === 'password'; inp.type = hidden ? 'text' : 'password'; b.textContent = hidden ? '🙈' : '👁️'; });
+    wrap.appendChild(b);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => { addPwToggles(); document.body.dataset.page === 'admin' ? initAdmin() : initHome(); });
