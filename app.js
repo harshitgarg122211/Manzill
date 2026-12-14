@@ -6,7 +6,8 @@ const FB_URL = 'https://www.gstatic.com/firebasejs/10.14.1/';
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const waLink = name => `https://wa.me/${CFG.ADMIN_NUMBER}?text=${encodeURIComponent('Hello Admin, Please approve my ID: ' + name)}`;
+const tgLink = () => CFG.ADMIN_TELEGRAM || 'https://t.me/Hellskings';   // admin support (Telegram)
+const approvalMsg = name => 'Hello Admin, Please approve my ID: ' + name;
 const show = (...ids) => ids.forEach(i => $(i).classList.remove('hidden'));
 const hide = (...ids) => ids.forEach(i => $(i).classList.add('hidden'));
 const say = (id, text, ok) => { const e = $(id); e.textContent = text; e.className = 'msg ' + (ok ? 'ok' : 'err'); };
@@ -125,11 +126,14 @@ function renderStatus() {
       <button class="btn locked" disabled>🔒 Unlock PW (LOCKED)</button>
       <h3>Request Approval</h3>
       <div class="stack">
-        <a class="btn wa" href="${waLink(name)}" target="_blank" rel="noopener">💬 WhatsApp Approval Link</a>
+        <a id="tgBtn" class="btn tg" href="${tgLink()}" target="_blank" rel="noopener">✈️ Telegram Approval Link</a>
+        <p class="muted">Button dabane par message copy ho jayega. Telegram mein paste karke bhej do.</p>
         ${me.requestSent ? '<div class="msg ok">✅ Request Sent to Admin</div>' : '<button id="reqBtn" class="btn ghost">📨 Send In-App Request</button>'}
       </div>${out}`;
   }
   $('userLogout').onclick = logout;
+  const tb = $('tgBtn');
+  if (tb) tb.onclick = () => { navigator.clipboard?.writeText(approvalMsg(name)).then(() => toast('✅ Message copy ho gaya. Telegram mein paste karo.')).catch(() => {}); };
   const rb = $('reqBtn');
   if (rb) rb.onclick = () => fb.F.updateDoc(fb.F.doc(fb.db, 'users', fb.auth.currentUser.uid), { requestSent: true }).catch(e => toast(errMsg(e)));
 }
@@ -139,7 +143,7 @@ function setupMenu() {
   const m = $('menu');
   $('menuBtn').addEventListener('click', e => { e.stopPropagation(); m.classList.toggle('hidden'); });
   document.addEventListener('click', () => m.classList.add('hidden'));
-  $('menuWa').href = `https://wa.me/${CFG.ADMIN_NUMBER}`;
+  $('menuWa').href = tgLink();
   $('menuLogout').addEventListener('click', () => fb && logout());
 }
 
