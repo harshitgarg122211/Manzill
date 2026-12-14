@@ -21,7 +21,7 @@ const CFG = {
   ITEMS: [
     { name: 'PW', icon: 'images.png', tag: 'POPULAR' },
     { name: 'SELECTION WAY', icon: 'images2.png', tag: 'POPULAR' },
-    { name: 'Service Three', icon: '🗝️' },
+    { name: 'NEXT TOPPER ', icon: 'next.png' },
     { name: 'Service Four', icon: '💬' }
   ]
 };
