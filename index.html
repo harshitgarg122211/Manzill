@@ -12,7 +12,15 @@
 <body data-page="home">
   <!-- Top bar: menu (admin) + user chip -->
   <header class="topbar">
-    <a class="iconbtn" href="admin.html" title="Admin panel">☰</a>
+    <div class="menu-wrap">
+      <button id="menuBtn" class="iconbtn" aria-label="Menu">☰</button>
+      <nav id="menu" class="menu hidden">
+        <a href="index.html">🏠 Home</a>
+        <a href="index.html?request=approve">📨 Request Approval</a>
+        <a id="menuWa" href="#" target="_blank" rel="noopener">💬 Contact Admin</a>
+        <button id="menuLogout" class="hidden">🚪 Logout</button>
+      </nav>
+    </div>
     <div class="chip"><span class="av" id="chipAv">G</span><span id="chipName">Guest</span><i class="dot"></i></div>
   </header>
 
@@ -70,6 +78,7 @@
     <!-- Pending / Approved / Blocked status -->
     <section id="statusCard" class="card center hidden"></section>
   </main>
-  <script src="logo.png"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
