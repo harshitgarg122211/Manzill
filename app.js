@@ -16,6 +16,7 @@ const okName = n => /^[a-z0-9_.]{3,30}$/.test(n);
 const isHttps = v => { try { return new URL(v).protocol === 'https:'; } catch { return false; } };
 const ERR = {
   'auth/email-already-in-use': '❌ Username already exists.',
+  'auth/requires-recent-login': '⚠️ Logout karke dobara login karo, phir try karo.',
   'auth/weak-password': '❌ Password kam se kam 6 characters ka rakho.',
   'auth/invalid-credential': '❌ Wrong username or password.',
   'auth/wrong-password': '❌ Wrong password.',
@@ -187,6 +188,7 @@ async function initAdmin() {
 function startAdmin(isSuper) {
   if (started) return; started = true;
   $('logout').addEventListener('click', logout);
+  setupPwChange();
   if (isSuper) setupAdmins();   // only the main admin can add/remove admins
 
   // Service links (stored in Firestore, readable only by approved users)
@@ -221,6 +223,20 @@ function startAdmin(isSuper) {
       if (act === 'block') await fb.F.updateDoc(ref, { approved: false, status: 'blocked' });
       if (act === 'delete' && confirm(`Delete user "${b.dataset.u}"?`)) await fb.F.deleteDoc(ref);
     } catch (err) { toast(errMsg(err)); }
+  });
+}
+
+// Change my own password (every admin)
+function setupPwChange() {
+  $('pwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const user = fb.auth.currentUser;
+    try {
+      await fb.A.reauthenticateWithCredential(user, fb.A.EmailAuthProvider.credential(user.email, $('oldPass').value));
+      await fb.A.updatePassword(user, $('newPass').value);
+      say('pwMsg', '✅ Password badal gaya. Agli baar naye password se login karo.', true);
+      $('pwForm').reset();
+    } catch (err) { say('pwMsg', err.code === 'auth/invalid-credential' ? '❌ Purana password galat hai.' : errMsg(err)); }
   });
 }
 

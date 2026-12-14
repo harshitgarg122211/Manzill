@@ -53,6 +53,17 @@
       <div id="copyMsg" class="msg"></div>
     </section>
 
+    <!-- Change my password -->
+    <section class="card" id="pwCard">
+      <h2>🔑 Change My Password</h2>
+      <form id="pwForm" autocomplete="off">
+        <input id="oldPass" type="password" required placeholder="Purana password">
+        <input id="newPass" type="password" required minlength="6" placeholder="Naya password (6+ characters)">
+        <button type="submit" class="btn">Change Password</button>
+        <div id="pwMsg" class="msg"></div>
+      </form>
+    </section>
+
     <!-- 4. Admin accounts (visible only to the main admin) -->
     <section class="card hidden" id="adminsCard">
       <h2>🛡️ Admin Accounts</h2>
