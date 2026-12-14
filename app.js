@@ -27,6 +27,7 @@ function createUser(username, password) {
 // =====================================================
 function initHome() {
   renderGrid();
+  $('grid').addEventListener('click', onCardClick);
   setupMenu();
   const q = new URLSearchParams(location.search);
 
@@ -93,14 +94,36 @@ function setupMenu() {
 }
 
 // Cards grid on the home screen
+function isApproved() {
+  const n = sessionStorage.getItem(SESSION_KEY), u = n && getUsers()[n];
+  return !!(u && u.approved && u.status === 'approved');
+}
+
 function renderGrid() {
+  const ok = isApproved();
   $('count').textContent = CFG.ITEMS.length + ' SERVICES';
-  $('grid').innerHTML = CFG.ITEMS.map(i => `<article class="pcard">
+  $('grid').innerHTML = CFG.ITEMS.map((i, n) => `<article class="pcard" data-i="${n}">
     ${i.tag ? `<span class="ribbon">🔥 ${esc(i.tag)}</span>` : ''}
     <div class="pc-top"><span class="vip">🔒 VIP</span><span class="live"><i></i>LIVE</span></div>
     <div class="pc-ico">${/\.(png|jpe?g|webp|svg|gif)$/i.test(i.icon) ? `<img src="${esc(i.icon)}" alt="${esc(i.name)}">` : esc(i.icon)}</div><h4>${esc(i.name)}</h4>
-    <button class="explore">EXPLORE PLANS ➜</button></article>`).join('');
-  $('grid').addEventListener('click', e => { if (e.target.closest('.explore')) $('openLogin').click(); });
+    <button class="explore">${ok ? 'OPEN' : 'EXPLORE PLANS'} ➜</button></article>`).join('');
+}
+
+// Card tap: approved users go to the card's link, everyone else gets the login form
+function onCardClick(e) {
+  const card = e.target.closest('.pcard'); if (!card) return;
+  if (!isApproved()) return $('openLogin').click();
+  const item = CFG.ITEMS[+card.dataset.i];
+  const link = item.link || localStorage.getItem(LINK_KEY);   // config.js link first, admin-panel link as fallback
+  if (link && /^https:\/\//i.test(link)) location.href = link;
+  else toast('Link abhi set nahi hua. Admin se contact karein.');
+}
+
+function toast(msg) {
+  let t = $('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
 // Show pending / approved / blocked card
@@ -110,15 +133,12 @@ function renderStatus(name) {
   const logout = '<button id="userLogout" class="btn ghost small">Logout</button>';
 
   if (u.status === 'approved' && u.approved) {
-    // Approved: no Unlock button, show approved card + auto redirect
-    const link = localStorage.getItem(LINK_KEY);
-    card.innerHTML = `<h2>✅ Approved</h2><p class="muted">Welcome, ${esc(name)}! 🔑</p>
-      <p class="muted">${link ? 'Redirecting in 1.5 seconds...' : 'Admin has not set a link yet.'}</p>
-      <button id="goLink" class="btn" ${link ? '' : 'disabled'}>Go To Link</button>${logout}`;
-    if (link) {
-      $('goLink').addEventListener('click', () => location.href = link);
-      setTimeout(() => { if (sessionStorage.getItem(SESSION_KEY) === name) location.href = link; }, 1500);
-    }
+    // Approved: same home page (no Unlock button). Tapping a card opens its link.
+    hide('statusCard'); show('homeCard', 'dash');
+    $('homeCard').innerHTML = `<div class="promo-btn approved"><span class="p-ico">✅</span>
+      <span class="p-txt"><b>Approved</b><small>Welcome, ${esc(name)}! Tap a service to open 🔑</small></span></div>`;
+    renderGrid();
+    return;
   } else if (u.status === 'blocked') {
     card.innerHTML = `<h2>⛔ Blocked</h2><p class="warn">Your ID has been blocked by the admin.</p>${logout}`;
   } else {

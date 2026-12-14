@@ -103,3 +103,10 @@ background:linear-gradient(160deg,#1c160d,#100c07);border:2px solid var(--goldD)
 .menu a,.menu button{display:block;text-align:left;padding:12px 14px;border:0;background:none;border-radius:10px;color:var(--text);font:500 .92rem 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
 .menu a:hover,.menu button:hover{background:rgba(212,169,55,.14);color:var(--gold2)}
 .logo{border:0}.logo.sm{border:0}
+
+/* ===== Clickable cards, approved banner, toast ===== */
+.pcard{cursor:pointer;transition:.2s}.pcard:hover{transform:translateY(-3px);border-color:var(--gold)}
+.promo-btn.approved{cursor:default}.promo-btn.approved:hover{transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:50;max-width:90%;text-align:center;
+background:#1c160d;border:1.5px solid var(--gold);color:var(--gold2);padding:12px 18px;border-radius:14px;font-size:.88rem;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
