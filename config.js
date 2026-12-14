@@ -2,12 +2,12 @@
 
 // 👇 Firebase config: replace this whole block with the one Firebase shows you
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyDbAEl0_ELCuflb939eTFhRbFdQGMCtZm0",
+  authDomain: "manzil-65266.firebaseapp.com",
+  projectId: "manzil-65266",
+  storageBucket: "manzil-65266.firebasestorage.app",
+  messagingSenderId: "882359940011",
+  appId: "1:882359940011:web:5463d290850c24989158ee"
 };
 
 const CFG = {
