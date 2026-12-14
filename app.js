@@ -27,7 +27,7 @@ const ERR = {
 };
 const errMsg = e => ERR[e.code] || '❌ ' + (e.code || e.message);
 
-let fb, me = null, links = {}, unsub = null, goAdmin = false, started = false;
+let tick = 0, fb, me = null, links = {}, unsub = null, goAdmin = false, started = false;
 
 function toast(msg) {
   let t = $('toast');
@@ -46,7 +46,12 @@ async function initFirebase() {
   if (!c || !c.apiKey || /PASTE/i.test(c.apiKey)) throw new Error('Firebase setup baaki hai: config.js mein firebaseConfig paste karo.');
   const [app, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(m => import(`${FB_URL}firebase-${m}.js`)));
   const a = app.initializeApp(c);
-  fb = { A, F, auth: A.getAuth(a), db: F.getFirestore(a) };
+  fb = { app, A, F, auth: A.getAuth(a), db: F.getFirestore(a) };
+}
+// Admin = the main admin account OR anyone listed in the "admins" collection
+async function isAdminUser(user) {
+  if (user.email === CFG.ADMIN_EMAIL) return true;
+  try { return (await fb.F.getDoc(fb.F.doc(fb.db, 'admins', user.uid))).exists(); } catch { return false; }
 }
 async function logout() { try { await fb.A.signOut(fb.auth); } catch {} location.href = 'index.html'; }
 
@@ -73,7 +78,7 @@ async function submitAuth(kind, uId, pId, msgId) {
   if (!fb) return say(msgId, '⏳ Thoda ruko, load ho raha hai...');
   const n = $(uId).value.trim().toLowerCase(), p = $(pId).value;
   if (!okName(n)) return say(msgId, '❌ Username: 3-30 characters, sirf a-z 0-9 _ .');
-  goAdmin = n === CFG.ADMIN_USER;
+  goAdmin = true;   // only matters if this login turns out to be an admin
   try {
     const f = kind === 'login' ? fb.A.signInWithEmailAndPassword : fb.A.createUserWithEmailAndPassword;
     await f(fb.auth, mail(n), p);          // onUser() takes over after success
@@ -81,11 +86,14 @@ async function submitAuth(kind, uId, pId, msgId) {
 }
 
 // Runs whenever login state changes
-function onUser(user) {
+async function onUser(user) {
+  const t = ++tick;
   if (unsub) { unsub(); unsub = null; }
   me = null;
   if (!user) return;
-  if (user.email === CFG.ADMIN_EMAIL) {
+  const admin = await isAdminUser(user);
+  if (t !== tick) return;
+  if (admin) {
     if (goAdmin) return location.href = 'admin.html';
     setChip('admin'); hide('authCard', 'requestCard', 'statusCard'); show('homeCard', 'dash');
     $('homeCard').innerHTML = `<a class="promo-btn" href="admin.html"><span class="p-ico">🛠️</span>
@@ -170,18 +178,19 @@ function onCardClick(e) {
 let all = [];
 async function initAdmin() {
   try { await initFirebase(); } catch (e) { return banner('⚠️ ' + e.message); }
-  fb.A.onAuthStateChanged(fb.auth, user => {
-    if (!user || user.email !== CFG.ADMIN_EMAIL) return location.replace('index.html');   // admin only
-    startAdmin();
+  fb.A.onAuthStateChanged(fb.auth, async user => {
+    if (!user || !(await isAdminUser(user))) return location.replace('index.html');   // admins only
+    startAdmin(user.email === CFG.ADMIN_EMAIL);
   });
 }
 
-function startAdmin() {
+function startAdmin(isSuper) {
   if (started) return; started = true;
   $('logout').addEventListener('click', logout);
+  if (isSuper) setupAdmins();   // only the main admin can add/remove admins
 
   // Service links (stored in Firestore, readable only by approved users)
-  $('linkList').innerHTML = CFG.ITEMS.map((it, i) => `<label>${esc(it.name)}</label><input data-k="l${i}" placeholder="https://...">`).join('');
+  $('linkList').innerHTML = CFG.ITEMS.map((it, i) => `<label>Service ${i + 1}: ${esc(it.name)}</label><input data-k="l${i}" placeholder="https://...">`).join('');
   const lref = fb.F.doc(fb.db, 'links', 'all');
   fb.F.onSnapshot(lref, s => {
     const d = s.exists() ? s.data() : {};
@@ -212,6 +221,33 @@ function startAdmin() {
       if (act === 'block') await fb.F.updateDoc(ref, { approved: false, status: 'blocked' });
       if (act === 'delete' && confirm(`Delete user "${b.dataset.u}"?`)) await fb.F.deleteDoc(ref);
     } catch (err) { toast(errMsg(err)); }
+  });
+}
+
+// Admin accounts (main admin only)
+function setupAdmins() {
+  show('adminsCard');
+  fb.F.onSnapshot(fb.F.collection(fb.db, 'admins'), snap => {
+    $('adminRows').innerHTML = snap.docs.map(d => { const a = d.data(); return `<tr><td>${esc(a.username)}</td><td>${new Date(a.createdAt).toLocaleDateString()}</td>
+      <td class="acts"><button class="a-del" data-id="${esc(d.id)}" data-u="${esc(a.username)}">Remove</button></td></tr>`; }).join('')
+      || '<tr><td colspan="3" class="muted">Abhi koi extra admin nahi.</td></tr>';
+  }, e => say('adminMsg', errMsg(e)));
+  $('adminRows').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-id]'); if (!b || !confirm(`Remove admin "${b.dataset.u}"?`)) return;
+    try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'admins', b.dataset.id)); } catch (err) { say('adminMsg', errMsg(err)); }
+  });
+  $('adminForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('newAdmin').value.trim().toLowerCase(), p = $('newAdminPass').value;
+    if (!okName(n)) return say('adminMsg', '❌ Username: 3-30 characters, sirf a-z 0-9 _ .');
+    const sa = fb.A.getAuth(fb.app.initializeApp(CFG.FIREBASE, 'sec' + Date.now()));   // 2nd app keeps you logged in
+    try {
+      const cred = await fb.A.createUserWithEmailAndPassword(sa, mail(n), p);
+      await fb.F.setDoc(fb.F.doc(fb.db, 'admins', cred.user.uid), { username: n, createdAt: Date.now() });
+      await fb.A.signOut(sa);
+      say('adminMsg', `✅ Admin "${n}" ban gaya. Wo login karke admin panel khol sakta hai.`, true);
+      $('adminForm').reset();
+    } catch (err) { say('adminMsg', errMsg(err)); }
   });
 }
 

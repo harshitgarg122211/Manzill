@@ -52,6 +52,22 @@
       </div>
       <div id="copyMsg" class="msg"></div>
     </section>
+
+    <!-- 4. Admin accounts (visible only to the main admin) -->
+    <section class="card hidden" id="adminsCard">
+      <h2>🛡️ Admin Accounts</h2>
+      <p class="muted">Naya admin banao. Wo apne username aur password se login karke admin panel use karega.</p>
+      <form id="adminForm" autocomplete="off">
+        <input id="newAdmin" required minlength="3" maxlength="30" placeholder="Admin username">
+        <input id="newAdminPass" type="password" required minlength="6" placeholder="Password (6+ characters)">
+        <button type="submit" class="btn">Create Admin</button>
+        <div id="adminMsg" class="msg"></div>
+      </form>
+      <div class="table-wrap"><table style="min-width:0">
+        <thead><tr><th>Admin</th><th>Created</th><th>Action</th></tr></thead>
+        <tbody id="adminRows"></tbody>
+      </table></div>
+    </section>
   </main>
   <script src="config.js"></script>
   <script src="app.js"></script>
